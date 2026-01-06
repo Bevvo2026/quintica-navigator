@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quintica 6-Phase Methodology Navigator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0066cc 0%, #004d99 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #0066cc;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .project-sizes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .size-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .size-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 102, 204, 0.2);
+            border-color: #0066cc;
+        }
+
+        .size-card.selected {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 102, 204, 0.3);
+            border-color: #0066cc;
+            background: linear-gradient(135deg, #e6f2ff 0%, #cce5ff 100%);
+        }
+
+        .size-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .size-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+
+        .size-duration {
+            font-size: 1.1em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .project-details {
+            background: #f8f9fa;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 50px;
+            transition: border-color 0.3s ease;
+        }
+
+        .project-details.small-selected {
+            border-color: #28a745;
+        }
+
+        .project-details.medium-selected {
+            border-color: #ffc107;
+        }
+
+        .project-details.large-selected {
+            border-color: #fd7e14;
+        }
+
+        .project-details.programme-selected {
+            border-color: #dc3545;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .detail-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #0066cc;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .phases-container {
+            margin-top: 30px;
+        }
+
+        .phases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .phase-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #0066cc;
+            transition: transform 0.2s ease;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .phase-card.phase-1 { border-top-color: #28a745; }
+        .phase-card.phase-2 { border-top-color: #17a2b8; }
+        .phase-card.phase-3 { border-top-color: #ffc107; }
+        .phase-card.phase-4 { border-top-color: #fd7e14; }
+        .phase-card.phase-5 { border-top-color: #e83e8c; }
+        .phase-card.phase-6 { border-top-color: #6f42c1; }
+
+        .phase-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #0066cc;
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+
+        .phase-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .phase-duration {
+            font-size: 1.1em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .cross-cutting {
+            background: linear-gradient(135deg, #e6f2ff 0%, #cce5ff 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .cross-cutting h3 {
+            color: #0066cc;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+
+        .cross-cutting-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .cross-cutting-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .cross-cutting-item strong {
+            color: #0066cc;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .project-sizes {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .phases-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Quintica 6-Phase Methodology Navigator</h1>
+            <p>Interactive Project Sizing & Phase Duration Guide</p>
+        </div>
+
+        <div class="content">
+            <div class="section-title">Select Project Size</div>
+
+            <div class="project-sizes">
+                <div class="size-card" data-size="small" onclick="selectSize('small')">
+                    <div class="size-icon">🟢</div>
+                    <div class="size-title">Small Projects</div>
+                    <div class="size-duration">18-23 weeks</div>
+                </div>
+
+                <div class="size-card" data-size="medium" onclick="selectSize('medium')">
+                    <div class="size-icon">🟡</div>
+                    <div class="size-title">Medium Projects</div>
+                    <div class="size-duration">25-32 weeks</div>
+                </div>
+
+                <div class="size-card" data-size="large" onclick="selectSize('large')">
+                    <div class="size-icon">🟠</div>
+                    <div class="size-title">Large Projects</div>
+                    <div class="size-duration">34-39 weeks</div>
+                </div>
+
+                <div class="size-card" data-size="programme" onclick="selectSize('programme')">
+                    <div class="size-icon">🔴</div>
+                    <div class="size-title">Programmes</div>
+                    <div class="size-duration">42-52+ weeks</div>
+                </div>
+            </div>
+
+            <div id="projectDetails" class="project-details">
+                <h2 id="detailsTitle" style="color: #0066cc; margin-bottom: 20px; font-size: 1.8em;">Project Details</h2>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Scope</div>
+                        <div id="scope" class="detail-value">Select a project size above</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Team Size</div>
+                        <div id="teamSize" class="detail-value">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">PM Resource</div>
+                        <div id="pmResource" class="detail-value">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Examples</div>
+                        <div id="examples" class="detail-value">-</div>
+                    </div>
+                </div>
+
+                <div class="phases-container">
+                    <h3 style="color: #0066cc; margin-bottom: 15px; font-size: 1.5em;">Phase Durations</h3>
+                    <div class="phases-grid" id="phasesGrid">
+                        <div class="phase-card phase-1">
+                            <div class="phase-number">1</div>
+                            <div class="phase-title">Mobilisation</div>
+                            <div id="phase1" class="phase-duration">-</div>
+                        </div>
+
+                        <div class="phase-card phase-2">
+                            <div class="phase-number">2</div>
+                            <div class="phase-title">Initiation</div>
+                            <div id="phase2" class="phase-duration">-</div>
+                        </div>
+
+                        <div class="phase-card phase-3">
+                            <div class="phase-number">3</div>
+                            <div class="phase-title">Planning</div>
+                            <div id="phase3" class="phase-duration">-</div>
+                        </div>
+
+                        <div class="phase-card phase-4">
+                            <div class="phase-number">4</div>
+                            <div class="phase-title">Execute</div>
+                            <div id="phase4" class="phase-duration">-</div>
+                        </div>
+
+                        <div class="phase-card phase-5">
+                            <div class="phase-number">5</div>
+                            <div class="phase-title">Delivery</div>
+                            <div id="phase5" class="phase-duration">-</div>
+                        </div>
+
+                        <div class="phase-card phase-6">
+                            <div class="phase-number">6</div>
+                            <div class="phase-title">Close Out</div>
+                            <div id="phase6" class="phase-duration">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cross-cutting">
+                    <h3>Cross-Cutting Activities</h3>
+                    <div class="cross-cutting-items">
+                        <div class="cross-cutting-item">
+                            <strong>📊 Project Finances</strong>
+                            Budget tracking and financial management spanning all phases
+                        </div>
+                        <div class="cross-cutting-item">
+                            <strong>👥 Project Resourcing</strong>
+                            <span id="resourceAllocation">Resource allocation and management across lifecycle</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const projectData = {
+            small: {
+                title: "Small Projects (18-23 weeks total)",
+                scope: "1 OOTB module with 0-50% customization",
+                teamSize: "2-4 FTE",
+                pmResource: "30-50% allocation",
+                examples: "Single module implementations, ITSM basics, simple CSM",
+                phases: {
+                    phase1: "1 week",
+                    phase2: "2 weeks",
+                    phase3: "2 weeks",
+                    phase4: "8-12 weeks",
+                    phase5: "4-5 weeks",
+                    phase6: "1 week"
+                },
+                borderClass: "small-selected"
+            },
+            medium: {
+                title: "Medium Projects (25-32 weeks total)",
+                scope: "2-3 modules with 50-70% customization",
+                teamSize: "4-6 FTE",
+                pmResource: "50-75% allocation",
+                examples: "Multi-module ITSM, CSM with integrations, SAM implementations",
+                phases: {
+                    phase1: "1-2 weeks",
+                    phase2: "2 weeks",
+                    phase3: "3 weeks",
+                    phase4: "14-18 weeks",
+                    phase5: "5-7 weeks",
+                    phase6: "1-2 weeks"
+                },
+                borderClass: "medium-selected"
+            },
+            large: {
+                title: "Large Projects (34-39 weeks total)",
+                scope: "4+ modules with 70-90% customization",
+                teamSize: "8-12 FTE",
+                pmResource: "75-100% allocation",
+                examples: "Enterprise ITSM, complex CSM, multi-workstream SPM",
+                phases: {
+                    phase1: "2 weeks",
+                    phase2: "3 weeks",
+                    phase3: "4 weeks",
+                    phase4: "20-24 weeks",
+                    phase5: "6-8 weeks",
+                    phase6: "2 weeks"
+                },
+                borderClass: "large-selected"
+            },
+            programme: {
+                title: "Programmes (42-52+ weeks total)",
+                scope: "Multiple workstreams, enterprise-wide transformation",
+                teamSize: "15+ FTE across workstreams",
+                pmResource: "Dedicated Programme Manager + PMO",
+                examples: "Full platform implementations, multi-country rollouts, enterprise transformations",
+                phases: {
+                    phase1: "3-4 weeks",
+                    phase2: "4 weeks",
+                    phase3: "6 weeks",
+                    phase4: "24-32 weeks",
+                    phase5: "8-10 weeks",
+                    phase6: "3-4 weeks"
+                },
+                borderClass: "programme-selected"
+            }
+        };
+
+        function selectSize(size) {
+            // Remove selected class from all cards
+            document.querySelectorAll('.size-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // Add selected class to clicked card
+            document.querySelector(`.size-card[data-size="${size}"]`).classList.add('selected');
+
+            // Get project data
+            const data = projectData[size];
+
+            // Update details
+            document.getElementById('detailsTitle').textContent = data.title;
+            document.getElementById('scope').textContent = data.scope;
+            document.getElementById('teamSize').textContent = data.teamSize;
+            document.getElementById('pmResource').textContent = data.pmResource;
+            document.getElementById('examples').textContent = data.examples;
+
+            // Update phases
+            document.getElementById('phase1').textContent = data.phases.phase1;
+            document.getElementById('phase2').textContent = data.phases.phase2;
+            document.getElementById('phase3').textContent = data.phases.phase3;
+            document.getElementById('phase4').textContent = data.phases.phase4;
+            document.getElementById('phase5').textContent = data.phases.phase5;
+            document.getElementById('phase6').textContent = data.phases.phase6;
+
+            // Update resource allocation text
+            document.getElementById('resourceAllocation').textContent = 
+                `${data.pmResource} across project lifecycle`;
+
+            // Update border color
+            const detailsDiv = document.getElementById('projectDetails');
+            detailsDiv.className = 'project-details ' + data.borderClass;
+        }
+
+        // Auto-select small projects on load
+        window.addEventListener('load', function() {
+            selectSize('small');
+        });
+    </script>
+</body>
+</html>
